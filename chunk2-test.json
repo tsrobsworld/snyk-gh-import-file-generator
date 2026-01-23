@@ -1,0 +1,864 @@
+{
+  "targets": [
+    {
+      "target": {
+        "fork": true,
+        "name": "terraform-provider-gitlab",
+        "owner": "TSRobworld",
+        "branch": "main"
+      },
+      "integrationId": "e18193f9-2c82-4aab-bb35-61d3f1f95719",
+      "orgId": "6c88bb45-2522-4ef9-b228-595cd7cf832a"
+    },
+    {
+      "target": {
+        "fork": true,
+        "name": "terraform-provider-esxi",
+        "owner": "TSRobworld",
+        "branch": "master"
+      },
+      "integrationId": "e18193f9-2c82-4aab-bb35-61d3f1f95719",
+      "orgId": "6c88bb45-2522-4ef9-b228-595cd7cf832a"
+    },
+    {
+      "target": {
+        "fork": true,
+        "name": "terraform-provider-sumologic",
+        "owner": "TSRobworld",
+        "branch": "master"
+      },
+      "integrationId": "e18193f9-2c82-4aab-bb35-61d3f1f95719",
+      "orgId": "6c88bb45-2522-4ef9-b228-595cd7cf832a"
+    },
+    {
+      "target": {
+        "fork": true,
+        "name": "terraform-provider-null",
+        "owner": "TSRobworld",
+        "branch": "main"
+      },
+      "integrationId": "e18193f9-2c82-4aab-bb35-61d3f1f95719",
+      "orgId": "6c88bb45-2522-4ef9-b228-595cd7cf832a"
+    },
+    {
+      "target": {
+        "fork": true,
+        "name": "terraform-provider-azurestack",
+        "owner": "TSRobworld",
+        "branch": "main"
+      },
+      "integrationId": "e18193f9-2c82-4aab-bb35-61d3f1f95719",
+      "orgId": "6c88bb45-2522-4ef9-b228-595cd7cf832a"
+    },
+    {
+      "target": {
+        "fork": true,
+        "name": "terraform-provider-tls",
+        "owner": "TSRobworld",
+        "branch": "main"
+      },
+      "integrationId": "e18193f9-2c82-4aab-bb35-61d3f1f95719",
+      "orgId": "6c88bb45-2522-4ef9-b228-595cd7cf832a"
+    },
+    {
+      "target": {
+        "fork": true,
+        "name": "terraform-provider-random",
+        "owner": "TSRobworld",
+        "branch": "main"
+      },
+      "integrationId": "e18193f9-2c82-4aab-bb35-61d3f1f95719",
+      "orgId": "6c88bb45-2522-4ef9-b228-595cd7cf832a"
+    },
+    {
+      "target": {
+        "fork": true,
+        "name": "terraform-provider-local",
+        "owner": "TSRobworld",
+        "branch": "main"
+      },
+      "integrationId": "e18193f9-2c82-4aab-bb35-61d3f1f95719",
+      "orgId": "6c88bb45-2522-4ef9-b228-595cd7cf832a"
+    },
+    {
+      "target": {
+        "fork": true,
+        "name": "terraform-provider-external",
+        "owner": "TSRobworld",
+        "branch": "main"
+      },
+      "integrationId": "e18193f9-2c82-4aab-bb35-61d3f1f95719",
+      "orgId": "6c88bb45-2522-4ef9-b228-595cd7cf832a"
+    },
+    {
+      "target": {
+        "fork": true,
+        "name": "terraform-provider-cloudamqp",
+        "owner": "TSRobworld",
+        "branch": "main"
+      },
+      "integrationId": "e18193f9-2c82-4aab-bb35-61d3f1f95719",
+      "orgId": "6c88bb45-2522-4ef9-b228-595cd7cf832a"
+    },
+    {
+      "target": {
+        "fork": true,
+        "name": "terraform-provider-upcloud",
+        "owner": "TSRobworld",
+        "branch": "main"
+      },
+      "integrationId": "e18193f9-2c82-4aab-bb35-61d3f1f95719",
+      "orgId": "6c88bb45-2522-4ef9-b228-595cd7cf832a"
+    },
+    {
+      "target": {
+        "fork": true,
+        "name": "terraform-provider-googleworkspace",
+        "owner": "TSRobworld",
+        "branch": "main"
+      },
+      "integrationId": "e18193f9-2c82-4aab-bb35-61d3f1f95719",
+      "orgId": "6c88bb45-2522-4ef9-b228-595cd7cf832a"
+    },
+    {
+      "target": {
+        "fork": true,
+        "name": "terraform-provider-opennebula",
+        "owner": "TSRobworld",
+        "branch": "master"
+      },
+      "integrationId": "e18193f9-2c82-4aab-bb35-61d3f1f95719",
+      "orgId": "6c88bb45-2522-4ef9-b228-595cd7cf832a"
+    },
+    {
+      "target": {
+        "fork": true,
+        "name": "terraform-provider-libvirt",
+        "owner": "TSRobworld",
+        "branch": "main"
+      },
+      "integrationId": "e18193f9-2c82-4aab-bb35-61d3f1f95719",
+      "orgId": "6c88bb45-2522-4ef9-b228-595cd7cf832a"
+    },
+    {
+      "target": {
+        "fork": true,
+        "name": "terraform-provider-confluent",
+        "owner": "TSRobworld",
+        "branch": "master"
+      },
+      "integrationId": "e18193f9-2c82-4aab-bb35-61d3f1f95719",
+      "orgId": "6c88bb45-2522-4ef9-b228-595cd7cf832a"
+    },
+    {
+      "target": {
+        "fork": true,
+        "name": "terraform-provider-oci",
+        "owner": "TSRobworld",
+        "branch": "master"
+      },
+      "integrationId": "e18193f9-2c82-4aab-bb35-61d3f1f95719",
+      "orgId": "6c88bb45-2522-4ef9-b228-595cd7cf832a"
+    },
+    {
+      "target": {
+        "fork": true,
+        "name": "terraform-provider-akamai",
+        "owner": "TSRobworld",
+        "branch": "master"
+      },
+      "integrationId": "e18193f9-2c82-4aab-bb35-61d3f1f95719",
+      "orgId": "6c88bb45-2522-4ef9-b228-595cd7cf832a"
+    },
+    {
+      "target": {
+        "fork": true,
+        "name": "terraform-provider-vcd",
+        "owner": "TSRobworld",
+        "branch": "main"
+      },
+      "integrationId": "e18193f9-2c82-4aab-bb35-61d3f1f95719",
+      "orgId": "6c88bb45-2522-4ef9-b228-595cd7cf832a"
+    },
+    {
+      "target": {
+        "fork": true,
+        "name": "terraform-provider-octopusdeploy",
+        "owner": "TSRobworld",
+        "branch": "main"
+      },
+      "integrationId": "e18193f9-2c82-4aab-bb35-61d3f1f95719",
+      "orgId": "6c88bb45-2522-4ef9-b228-595cd7cf832a"
+    },
+    {
+      "target": {
+        "fork": true,
+        "name": "terraform-provider-citrixadc",
+        "owner": "TSRobworld",
+        "branch": "master"
+      },
+      "integrationId": "e18193f9-2c82-4aab-bb35-61d3f1f95719",
+      "orgId": "6c88bb45-2522-4ef9-b228-595cd7cf832a"
+    },
+    {
+      "target": {
+        "fork": true,
+        "name": "terraform-provider-docker",
+        "owner": "TSRobworld",
+        "branch": "master"
+      },
+      "integrationId": "e18193f9-2c82-4aab-bb35-61d3f1f95719",
+      "orgId": "6c88bb45-2522-4ef9-b228-595cd7cf832a"
+    },
+    {
+      "target": {
+        "fork": true,
+        "name": "terraform-provider-civo",
+        "owner": "TSRobworld",
+        "branch": "master"
+      },
+      "integrationId": "e18193f9-2c82-4aab-bb35-61d3f1f95719",
+      "orgId": "6c88bb45-2522-4ef9-b228-595cd7cf832a"
+    },
+    {
+      "target": {
+        "fork": true,
+        "name": "terraform-provider-huaweicloud",
+        "owner": "TSRobworld",
+        "branch": "master"
+      },
+      "integrationId": "e18193f9-2c82-4aab-bb35-61d3f1f95719",
+      "orgId": "6c88bb45-2522-4ef9-b228-595cd7cf832a"
+    },
+    {
+      "target": {
+        "fork": true,
+        "name": "terraform-provider-tencentcloud",
+        "owner": "TSRobworld",
+        "branch": "master"
+      },
+      "integrationId": "e18193f9-2c82-4aab-bb35-61d3f1f95719",
+      "orgId": "6c88bb45-2522-4ef9-b228-595cd7cf832a"
+    },
+    {
+      "target": {
+        "fork": true,
+        "name": "terraform-provider-alicloud",
+        "owner": "TSRobworld",
+        "branch": "master"
+      },
+      "integrationId": "e18193f9-2c82-4aab-bb35-61d3f1f95719",
+      "orgId": "6c88bb45-2522-4ef9-b228-595cd7cf832a"
+    },
+    {
+      "target": {
+        "fork": true,
+        "name": "tflint-ruleset-aws",
+        "owner": "TSRobworld",
+        "branch": "master"
+      },
+      "integrationId": "e18193f9-2c82-4aab-bb35-61d3f1f95719",
+      "orgId": "6c88bb45-2522-4ef9-b228-595cd7cf832a"
+    },
+    {
+      "target": {
+        "fork": true,
+        "name": "terraform-provider-lxd",
+        "owner": "TSRobworld",
+        "branch": "master"
+      },
+      "integrationId": "e18193f9-2c82-4aab-bb35-61d3f1f95719",
+      "orgId": "6c88bb45-2522-4ef9-b228-595cd7cf832a"
+    },
+    {
+      "target": {
+        "fork": true,
+        "name": "terraform-provider-azuredevops",
+        "owner": "TSRobworld",
+        "branch": "main"
+      },
+      "integrationId": "e18193f9-2c82-4aab-bb35-61d3f1f95719",
+      "orgId": "6c88bb45-2522-4ef9-b228-595cd7cf832a"
+    },
+    {
+      "target": {
+        "fork": true,
+        "name": "terraform-provider-helm",
+        "owner": "TSRobworld",
+        "branch": "main"
+      },
+      "integrationId": "e18193f9-2c82-4aab-bb35-61d3f1f95719",
+      "orgId": "6c88bb45-2522-4ef9-b228-595cd7cf832a"
+    },
+    {
+      "target": {
+        "fork": true,
+        "name": "terraform-provider-http",
+        "owner": "TSRobworld",
+        "branch": "main"
+      },
+      "integrationId": "e18193f9-2c82-4aab-bb35-61d3f1f95719",
+      "orgId": "6c88bb45-2522-4ef9-b228-595cd7cf832a"
+    },
+    {
+      "target": {
+        "fork": true,
+        "name": "terraform-provider-consul",
+        "owner": "TSRobworld",
+        "branch": "master"
+      },
+      "integrationId": "e18193f9-2c82-4aab-bb35-61d3f1f95719",
+      "orgId": "6c88bb45-2522-4ef9-b228-595cd7cf832a"
+    },
+    {
+      "target": {
+        "fork": true,
+        "name": "terraform-provider-azuread",
+        "owner": "TSRobworld",
+        "branch": "main"
+      },
+      "integrationId": "e18193f9-2c82-4aab-bb35-61d3f1f95719",
+      "orgId": "6c88bb45-2522-4ef9-b228-595cd7cf832a"
+    },
+    {
+      "target": {
+        "fork": true,
+        "name": "terraform-plugin-sdk",
+        "owner": "TSRobworld",
+        "branch": "main"
+      },
+      "integrationId": "e18193f9-2c82-4aab-bb35-61d3f1f95719",
+      "orgId": "6c88bb45-2522-4ef9-b228-595cd7cf832a"
+    },
+    {
+      "target": {
+        "fork": true,
+        "name": "terraform-plugin-framework",
+        "owner": "TSRobworld",
+        "branch": "main"
+      },
+      "integrationId": "e18193f9-2c82-4aab-bb35-61d3f1f95719",
+      "orgId": "6c88bb45-2522-4ef9-b228-595cd7cf832a"
+    },
+    {
+      "target": {
+        "fork": true,
+        "name": "terraform-provider-rancher2",
+        "owner": "TSRobworld",
+        "branch": "master"
+      },
+      "integrationId": "e18193f9-2c82-4aab-bb35-61d3f1f95719",
+      "orgId": "6c88bb45-2522-4ef9-b228-595cd7cf832a"
+    },
+    {
+      "target": {
+        "fork": true,
+        "name": "terraform-provider-dns",
+        "owner": "TSRobworld",
+        "branch": "main"
+      },
+      "integrationId": "e18193f9-2c82-4aab-bb35-61d3f1f95719",
+      "orgId": "6c88bb45-2522-4ef9-b228-595cd7cf832a"
+    },
+    {
+      "target": {
+        "fork": true,
+        "name": "terraform-provider-bigip",
+        "owner": "TSRobworld",
+        "branch": "master"
+      },
+      "integrationId": "e18193f9-2c82-4aab-bb35-61d3f1f95719",
+      "orgId": "6c88bb45-2522-4ef9-b228-595cd7cf832a"
+    },
+    {
+      "target": {
+        "fork": true,
+        "name": "terraform-provider-openstack",
+        "owner": "TSRobworld",
+        "branch": "main"
+      },
+      "integrationId": "e18193f9-2c82-4aab-bb35-61d3f1f95719",
+      "orgId": "6c88bb45-2522-4ef9-b228-595cd7cf832a"
+    },
+    {
+      "target": {
+        "fork": true,
+        "name": "terraform-provider-nutanix",
+        "owner": "TSRobworld",
+        "branch": "master"
+      },
+      "integrationId": "e18193f9-2c82-4aab-bb35-61d3f1f95719",
+      "orgId": "6c88bb45-2522-4ef9-b228-595cd7cf832a"
+    },
+    {
+      "target": {
+        "fork": true,
+        "name": "terraform-provider-auth0",
+        "owner": "TSRobworld",
+        "branch": "main"
+      },
+      "integrationId": "e18193f9-2c82-4aab-bb35-61d3f1f95719",
+      "orgId": "6c88bb45-2522-4ef9-b228-595cd7cf832a"
+    },
+    {
+      "target": {
+        "fork": true,
+        "name": "terraform-provider-prismacloud",
+        "owner": "TSRobworld",
+        "branch": "master"
+      },
+      "integrationId": "e18193f9-2c82-4aab-bb35-61d3f1f95719",
+      "orgId": "6c88bb45-2522-4ef9-b228-595cd7cf832a"
+    },
+    {
+      "target": {
+        "fork": true,
+        "name": "terraform-provider-ovh",
+        "owner": "TSRobworld",
+        "branch": "master"
+      },
+      "integrationId": "e18193f9-2c82-4aab-bb35-61d3f1f95719",
+      "orgId": "6c88bb45-2522-4ef9-b228-595cd7cf832a"
+    },
+    {
+      "target": {
+        "fork": true,
+        "name": "terraform-provider-ibm",
+        "owner": "TSRobworld",
+        "branch": "master"
+      },
+      "integrationId": "e18193f9-2c82-4aab-bb35-61d3f1f95719",
+      "orgId": "6c88bb45-2522-4ef9-b228-595cd7cf832a"
+    },
+    {
+      "target": {
+        "fork": true,
+        "name": "terraform-provider-google",
+        "owner": "TSRobworld",
+        "branch": "main"
+      },
+      "integrationId": "e18193f9-2c82-4aab-bb35-61d3f1f95719",
+      "orgId": "6c88bb45-2522-4ef9-b228-595cd7cf832a"
+    },
+    {
+      "target": {
+        "fork": true,
+        "name": "terraform-provider-aws",
+        "owner": "TSRobworld",
+        "branch": "main"
+      },
+      "integrationId": "e18193f9-2c82-4aab-bb35-61d3f1f95719",
+      "orgId": "6c88bb45-2522-4ef9-b228-595cd7cf832a"
+    },
+    {
+      "target": {
+        "fork": true,
+        "name": "terraform-provider-azurerm",
+        "owner": "TSRobworld",
+        "branch": "main"
+      },
+      "integrationId": "e18193f9-2c82-4aab-bb35-61d3f1f95719",
+      "orgId": "6c88bb45-2522-4ef9-b228-595cd7cf832a"
+    },
+    {
+      "target": {
+        "fork": true,
+        "name": "terraform-provider-github",
+        "owner": "TSRobworld",
+        "branch": "main"
+      },
+      "integrationId": "e18193f9-2c82-4aab-bb35-61d3f1f95719",
+      "orgId": "6c88bb45-2522-4ef9-b228-595cd7cf832a"
+    },
+    {
+      "target": {
+        "fork": true,
+        "name": "terraform-provider-newrelic",
+        "owner": "TSRobworld",
+        "branch": "main"
+      },
+      "integrationId": "e18193f9-2c82-4aab-bb35-61d3f1f95719",
+      "orgId": "6c88bb45-2522-4ef9-b228-595cd7cf832a"
+    },
+    {
+      "target": {
+        "fork": true,
+        "name": "terraform-provider-scaleway",
+        "owner": "TSRobworld",
+        "branch": "master"
+      },
+      "integrationId": "e18193f9-2c82-4aab-bb35-61d3f1f95719",
+      "orgId": "6c88bb45-2522-4ef9-b228-595cd7cf832a"
+    },
+    {
+      "target": {
+        "fork": true,
+        "name": "terraform-provider-okta",
+        "owner": "TSRobworld",
+        "branch": "master"
+      },
+      "integrationId": "e18193f9-2c82-4aab-bb35-61d3f1f95719",
+      "orgId": "6c88bb45-2522-4ef9-b228-595cd7cf832a"
+    },
+    {
+      "target": {
+        "fork": true,
+        "name": "terraform-provider-elasticstack",
+        "owner": "TSRobworld",
+        "branch": "main"
+      },
+      "integrationId": "e18193f9-2c82-4aab-bb35-61d3f1f95719",
+      "orgId": "6c88bb45-2522-4ef9-b228-595cd7cf832a"
+    },
+    {
+      "target": {
+        "fork": true,
+        "name": "terraform-provider-databricks",
+        "owner": "TSRobworld",
+        "branch": "master"
+      },
+      "integrationId": "e18193f9-2c82-4aab-bb35-61d3f1f95719",
+      "orgId": "6c88bb45-2522-4ef9-b228-595cd7cf832a"
+    },
+    {
+      "target": {
+        "fork": true,
+        "name": "terraform-provider-kubernetes",
+        "owner": "TSRobworld",
+        "branch": "main"
+      },
+      "integrationId": "e18193f9-2c82-4aab-bb35-61d3f1f95719",
+      "orgId": "6c88bb45-2522-4ef9-b228-595cd7cf832a"
+    },
+    {
+      "target": {
+        "fork": true,
+        "name": "terraform-provider-vultr",
+        "owner": "TSRobworld",
+        "branch": "master"
+      },
+      "integrationId": "e18193f9-2c82-4aab-bb35-61d3f1f95719",
+      "orgId": "6c88bb45-2522-4ef9-b228-595cd7cf832a"
+    },
+    {
+      "target": {
+        "fork": true,
+        "name": "terraform-provider-grafana",
+        "owner": "TSRobworld",
+        "branch": "master"
+      },
+      "integrationId": "e18193f9-2c82-4aab-bb35-61d3f1f95719",
+      "orgId": "6c88bb45-2522-4ef9-b228-595cd7cf832a"
+    },
+    {
+      "target": {
+        "fork": true,
+        "name": "terraform-provider-datadog",
+        "owner": "TSRobworld",
+        "branch": "master"
+      },
+      "integrationId": "e18193f9-2c82-4aab-bb35-61d3f1f95719",
+      "orgId": "6c88bb45-2522-4ef9-b228-595cd7cf832a"
+    },
+    {
+      "target": {
+        "fork": true,
+        "name": "terraform-provider-tfe",
+        "owner": "TSRobworld",
+        "branch": "main"
+      },
+      "integrationId": "e18193f9-2c82-4aab-bb35-61d3f1f95719",
+      "orgId": "6c88bb45-2522-4ef9-b228-595cd7cf832a"
+    },
+    {
+      "target": {
+        "fork": true,
+        "name": "terraform-provider-sysdig",
+        "owner": "TSRobworld",
+        "branch": "master"
+      },
+      "integrationId": "e18193f9-2c82-4aab-bb35-61d3f1f95719",
+      "orgId": "6c88bb45-2522-4ef9-b228-595cd7cf832a"
+    },
+    {
+      "target": {
+        "fork": true,
+        "name": "terraform-provider-digitalocean",
+        "owner": "TSRobworld",
+        "branch": "main"
+      },
+      "integrationId": "e18193f9-2c82-4aab-bb35-61d3f1f95719",
+      "orgId": "6c88bb45-2522-4ef9-b228-595cd7cf832a"
+    },
+    {
+      "target": {
+        "fork": true,
+        "name": "terraform-provider-awscc",
+        "owner": "TSRobworld",
+        "branch": "main"
+      },
+      "integrationId": "e18193f9-2c82-4aab-bb35-61d3f1f95719",
+      "orgId": "6c88bb45-2522-4ef9-b228-595cd7cf832a"
+    },
+    {
+      "target": {
+        "fork": true,
+        "name": "terraform-provider-linode",
+        "owner": "TSRobworld",
+        "branch": "dev"
+      },
+      "integrationId": "e18193f9-2c82-4aab-bb35-61d3f1f95719",
+      "orgId": "6c88bb45-2522-4ef9-b228-595cd7cf832a"
+    },
+    {
+      "target": {
+        "fork": true,
+        "name": "terraform-provider-aiven",
+        "owner": "TSRobworld",
+        "branch": "main"
+      },
+      "integrationId": "e18193f9-2c82-4aab-bb35-61d3f1f95719",
+      "orgId": "6c88bb45-2522-4ef9-b228-595cd7cf832a"
+    },
+    {
+      "target": {
+        "fork": true,
+        "name": "terraform-provider-iterative",
+        "owner": "TSRobworld",
+        "branch": "main"
+      },
+      "integrationId": "e18193f9-2c82-4aab-bb35-61d3f1f95719",
+      "orgId": "6c88bb45-2522-4ef9-b228-595cd7cf832a"
+    },
+    {
+      "target": {
+        "fork": true,
+        "name": "terraform-provider-mongodbatlas",
+        "owner": "TSRobworld",
+        "branch": "master"
+      },
+      "integrationId": "e18193f9-2c82-4aab-bb35-61d3f1f95719",
+      "orgId": "6c88bb45-2522-4ef9-b228-595cd7cf832a"
+    },
+    {
+      "target": {
+        "fork": true,
+        "name": "terraform-provider-artifactory",
+        "owner": "TSRobworld",
+        "branch": "master"
+      },
+      "integrationId": "e18193f9-2c82-4aab-bb35-61d3f1f95719",
+      "orgId": "6c88bb45-2522-4ef9-b228-595cd7cf832a"
+    },
+    {
+      "target": {
+        "fork": true,
+        "name": "terraform-provider-vault",
+        "owner": "TSRobworld",
+        "branch": "main"
+      },
+      "integrationId": "e18193f9-2c82-4aab-bb35-61d3f1f95719",
+      "orgId": "6c88bb45-2522-4ef9-b228-595cd7cf832a"
+    },
+    {
+      "target": {
+        "fork": true,
+        "name": "java-goof-test",
+        "owner": "TSRobworld",
+        "branch": "main"
+      },
+      "integrationId": "e18193f9-2c82-4aab-bb35-61d3f1f95719",
+      "orgId": "6c88bb45-2522-4ef9-b228-595cd7cf832a"
+    },
+    {
+      "target": {
+        "fork": true,
+        "name": "juice-shop",
+        "owner": "TSRobworld",
+        "branch": "master"
+      },
+      "integrationId": "e18193f9-2c82-4aab-bb35-61d3f1f95719",
+      "orgId": "6c88bb45-2522-4ef9-b228-595cd7cf832a"
+    },
+    {
+      "target": {
+        "fork": false,
+        "name": "goof",
+        "owner": "TSRobworld",
+        "branch": "master"
+      },
+      "integrationId": "e18193f9-2c82-4aab-bb35-61d3f1f95719",
+      "orgId": "6c88bb45-2522-4ef9-b228-595cd7cf832a"
+    },
+    {
+      "target": {
+        "fork": true,
+        "name": "goofs",
+        "owner": "data-architecture-org-new-test",
+        "branch": "main"
+      },
+      "integrationId": "efb376da-eb44-4341-9103-f2c09c05204f",
+      "orgId": "f1f15a6b-e713-4fcf-bfbc-4c6dee55f04f"
+    },
+    {
+      "target": {
+        "fork": true,
+        "name": "juice-shop",
+        "owner": "data-architecture-org-new-test",
+        "branch": "main"
+      },
+      "integrationId": "efb376da-eb44-4341-9103-f2c09c05204f",
+      "orgId": "f1f15a6b-e713-4fcf-bfbc-4c6dee55f04f"
+    },
+    {
+      "target": {
+        "fork": true,
+        "name": "java-goof-test",
+        "owner": "data-architecture-org-new-test",
+        "branch": "master"
+      },
+      "integrationId": "efb376da-eb44-4341-9103-f2c09c05204f",
+      "orgId": "f1f15a6b-e713-4fcf-bfbc-4c6dee55f04f"
+    },
+    {
+      "target": {
+        "fork": false,
+        "name": "test-repo-6",
+        "owner": "data-architecture-org-new-test",
+        "branch": "master"
+      },
+      "integrationId": "efb376da-eb44-4341-9103-f2c09c05204f",
+      "orgId": "f1f15a6b-e713-4fcf-bfbc-4c6dee55f04f"
+    },
+    {
+      "target": {
+        "fork": false,
+        "name": "test-repo-5",
+        "owner": "data-architecture-org-new-test",
+        "branch": "master"
+      },
+      "integrationId": "efb376da-eb44-4341-9103-f2c09c05204f",
+      "orgId": "f1f15a6b-e713-4fcf-bfbc-4c6dee55f04f"
+    },
+    {
+      "target": {
+        "fork": false,
+        "name": "test-repo-4",
+        "owner": "data-architecture-org-new-test",
+        "branch": "main"
+      },
+      "integrationId": "efb376da-eb44-4341-9103-f2c09c05204f",
+      "orgId": "f1f15a6b-e713-4fcf-bfbc-4c6dee55f04f"
+    },
+    {
+      "target": {
+        "fork": false,
+        "name": "test-repo-3",
+        "owner": "data-architecture-org-new-test",
+        "branch": "main"
+      },
+      "integrationId": "efb376da-eb44-4341-9103-f2c09c05204f",
+      "orgId": "f1f15a6b-e713-4fcf-bfbc-4c6dee55f04f"
+    },
+    {
+      "target": {
+        "fork": false,
+        "name": "test-repo-2",
+        "owner": "data-architecture-org-new-test",
+        "branch": "master"
+      },
+      "integrationId": "efb376da-eb44-4341-9103-f2c09c05204f",
+      "orgId": "f1f15a6b-e713-4fcf-bfbc-4c6dee55f04f"
+    },
+    {
+      "target": {
+        "fork": false,
+        "name": "test-repoo1",
+        "owner": "data-architecture-org-new-test",
+        "branch": "master"
+      },
+      "integrationId": "efb376da-eb44-4341-9103-f2c09c05204f",
+      "orgId": "f1f15a6b-e713-4fcf-bfbc-4c6dee55f04f"
+    },
+    {
+      "target": {
+        "fork": true,
+        "name": "juice-shop",
+        "owner": "gdap-gfmod-dataanalytics-test",
+        "branch": "main"
+      },
+      "integrationId": "efb376da-eb44-4341-9103-f2c09c05204f",
+      "orgId": "f1f15a6b-e713-4fcf-bfbc-4c6dee55f04f"
+    },
+    {
+      "target": {
+        "fork": true,
+        "name": "java-goof-test",
+        "owner": "gdap-gfmod-dataanalytics-test",
+        "branch": "master"
+      },
+      "integrationId": "efb376da-eb44-4341-9103-f2c09c05204f",
+      "orgId": "f1f15a6b-e713-4fcf-bfbc-4c6dee55f04f"
+    },
+    {
+      "target": {
+        "fork": false,
+        "name": "test-repo-6",
+        "owner": "gdap-gfmod-dataanalytics-test",
+        "branch": "master"
+      },
+      "integrationId": "efb376da-eb44-4341-9103-f2c09c05204f",
+      "orgId": "f1f15a6b-e713-4fcf-bfbc-4c6dee55f04f"
+    },
+    {
+      "target": {
+        "fork": false,
+        "name": "test-repo-5",
+        "owner": "gdap-gfmod-dataanalytics-test",
+        "branch": "master"
+      },
+      "integrationId": "efb376da-eb44-4341-9103-f2c09c05204f",
+      "orgId": "f1f15a6b-e713-4fcf-bfbc-4c6dee55f04f"
+    },
+    {
+      "target": {
+        "fork": false,
+        "name": "test-repo-4",
+        "owner": "gdap-gfmod-dataanalytics-test",
+        "branch": "main"
+      },
+      "integrationId": "efb376da-eb44-4341-9103-f2c09c05204f",
+      "orgId": "f1f15a6b-e713-4fcf-bfbc-4c6dee55f04f"
+    },
+    {
+      "target": {
+        "fork": false,
+        "name": "test-repo-3",
+        "owner": "gdap-gfmod-dataanalytics-test",
+        "branch": "main"
+      },
+      "integrationId": "efb376da-eb44-4341-9103-f2c09c05204f",
+      "orgId": "f1f15a6b-e713-4fcf-bfbc-4c6dee55f04f"
+    },
+    {
+      "target": {
+        "fork": false,
+        "name": "test-repo-2",
+        "owner": "gdap-gfmod-dataanalytics-test",
+        "branch": "master"
+      },
+      "integrationId": "efb376da-eb44-4341-9103-f2c09c05204f",
+      "orgId": "f1f15a6b-e713-4fcf-bfbc-4c6dee55f04f"
+    },
+    {
+      "target": {
+        "fork": false,
+        "name": "test-repo-1",
+        "owner": "gdap-gfmod-dataanalytics-test",
+        "branch": "master"
+      },
+      "integrationId": "efb376da-eb44-4341-9103-f2c09c05204f",
+      "orgId": "f1f15a6b-e713-4fcf-bfbc-4c6dee55f04f"
+    }
+  ]
+}
