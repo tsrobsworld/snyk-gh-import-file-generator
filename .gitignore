@@ -23,6 +23,7 @@ ENV/
 # Output files
 github-import-targets.json
 *.json.bak
+mapping-file-for-testing.csv
 
 # OS
 .DS_Store
