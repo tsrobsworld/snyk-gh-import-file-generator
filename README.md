@@ -44,9 +44,34 @@ Run the generator:
 python generate_import_targets.py new-mapping.csv
 ```
 
+For different Snyk regions:
+```bash
+# US-02 region
+python generate_import_targets.py new-mapping.csv --snyk-base-url api.us.snyk.io
+
+# EU-01 region
+python generate_import_targets.py new-mapping.csv --snyk-base-url api.eu.snyk.io
+
+# AU-01 region
+python generate_import_targets.py new-mapping.csv --snyk-base-url api.au.snyk.io
+```
+
+Or set environment variable:
+```bash
+export SNYK_BASE_URL=api.us.snyk.io
+python generate_import_targets.py new-mapping.csv
+```
+
 Options:
 - `--output`: Output file path (default: `github-import-targets.json`)
 - `--github-base-url`: GitHub API base URL for GitHub Enterprise
+- `--snyk-base-url`: Snyk API base domain for different regions (default: `api.snyk.io`)
+  - US-01: `api.snyk.io` (default)
+  - US-02: `api.us.snyk.io`
+  - EU-01: `api.eu.snyk.io`
+  - AU-01: `api.au.snyk.io`
+  
+  The `/v1` path is appended automatically.
 - `--verbose`: Enable verbose output
 - `--dry-run`: Preview without writing file
 

@@ -129,8 +129,15 @@ class GitHubAPI:
 class SnykAPI:
     """Snyk API client for fetching organization and integration information."""
     
-    def __init__(self, token: str, base_url: str = "https://api.snyk.io/v1", verbose: bool = False):
+    def __init__(self, token: str, base_url: str = "https://api.snyk.io", verbose: bool = False):
         self.token = token
+        # Add https:// prefix if not present
+        if not base_url.startswith('http://') and not base_url.startswith('https://'):
+            base_url = f"https://{base_url}"
+        # Ensure base_url doesn't already have /v1, then append it
+        base_url = base_url.rstrip('/')
+        if not base_url.endswith('/v1'):
+            base_url = f"{base_url}/v1"
         self.base_url = base_url
         self.verbose = verbose
         self.headers = {
@@ -249,9 +256,9 @@ class SnykAPI:
 class ImportTargetGenerator:
     """Main class for generating import targets JSON."""
     
-    def __init__(self, github_token: str, snyk_token: str, github_base_url: str = None, verbose: bool = False, dry_run: bool = False):
+    def __init__(self, github_token: str, snyk_token: str, github_base_url: str = None, snyk_base_url: str = None, verbose: bool = False, dry_run: bool = False):
         self.github = GitHubAPI(github_token, github_base_url or "https://api.github.com", verbose)
-        self.snyk = SnykAPI(snyk_token, verbose=verbose)
+        self.snyk = SnykAPI(snyk_token, snyk_base_url or "api.snyk.io", verbose)
         self.verbose = verbose
         self.dry_run = dry_run
         self.org_cache = {}  # Cache org lookups
@@ -449,6 +456,18 @@ Examples:
   # For GitHub Enterprise
   python generate_import_targets.py mapping-example.xlsx \\
     --github-base-url https://github.enterprise.com/api/v3
+
+  # For Snyk US-02 region
+  python generate_import_targets.py mapping-example.xlsx \\
+    --snyk-base-url api.us.snyk.io
+
+  # For Snyk EU-01 region
+  python generate_import_targets.py mapping-example.xlsx \\
+    --snyk-base-url api.eu.snyk.io
+
+  # For Snyk AU-01 region
+  python generate_import_targets.py mapping-example.xlsx \\
+    --snyk-base-url api.au.snyk.io
         """
     )
     
@@ -473,6 +492,12 @@ Examples:
         "--github-base-url",
         help="GitHub API base URL (for GitHub Enterprise, default: https://api.github.com)",
         default=os.getenv("GITHUB_BASE_URL", "https://api.github.com")
+    )
+    
+    parser.add_argument(
+        "--snyk-base-url",
+        help="Snyk API base domain (for different regions, default: api.snyk.io). Examples: api.us.snyk.io (US-02), api.eu.snyk.io (EU-01), api.au.snyk.io (AU-01). The /v1 path will be appended automatically.",
+        default=os.getenv("SNYK_BASE_URL", "api.snyk.io")
     )
     
     parser.add_argument(
@@ -510,6 +535,7 @@ Examples:
             github_token=args.github_token,
             snyk_token=args.snyk_token,
             github_base_url=args.github_base_url,
+            snyk_base_url=args.snyk_base_url,
             verbose=args.verbose,
             dry_run=args.dry_run
         )
