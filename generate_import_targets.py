@@ -256,11 +256,12 @@ class SnykAPI:
 class ImportTargetGenerator:
     """Main class for generating import targets JSON."""
     
-    def __init__(self, github_token: str, snyk_token: str, github_base_url: str = None, snyk_base_url: str = None, verbose: bool = False, dry_run: bool = False):
+    def __init__(self, github_token: str, snyk_token: str, github_base_url: str = None, snyk_base_url: str = None, verbose: bool = False, dry_run: bool = False, include_branch: bool = True):
         self.github = GitHubAPI(github_token, github_base_url or "https://api.github.com", verbose)
         self.snyk = SnykAPI(snyk_token, snyk_base_url or "api.snyk.io", verbose)
         self.verbose = verbose
         self.dry_run = dry_run
+        self.include_branch = include_branch
         self.org_cache = {}  # Cache org lookups
     
     def read_input_file(self, file_path: str) -> Dict[str, Dict]:
@@ -396,19 +397,26 @@ class ImportTargetGenerator:
             
             # Generate targets for each repository
             for repo in repos:
+                target_data = {
+                    "fork": repo["fork"],
+                    "name": repo["name"],
+                    "owner": repo["owner"]
+                }
+                
+                # Include branch by default (unless --no-branch flag is set)
+                if self.include_branch:
+                    target_data["branch"] = repo["branch"]
+                
                 target = {
-                    "target": {
-                        "fork": repo["fork"],
-                        "name": repo["name"],
-                        "owner": repo["owner"],
-                        "branch": repo["branch"]
-                    },
+                    "target": target_data,
                     "integrationId": integration_id,
                     "orgId": org_id
                 }
                 targets.append(target)
+                
                 if self.verbose or self.dry_run:
-                    print(f"    Added: {repo['owner']}/{repo['name']} ({repo['branch']})")
+                    branch_info = f" ({repo['branch']})" if self.include_branch else ""
+                    print(f"    Added: {repo['owner']}/{repo['name']}{branch_info}")
         
         return targets
     
@@ -468,6 +476,10 @@ Examples:
   # For Snyk AU-01 region
   python generate_import_targets.py mapping-example.xlsx \\
     --snyk-base-url api.au.snyk.io
+
+  # Exclude branch information (if custom-branch feature is not enabled)
+  python generate_import_targets.py mapping-example.xlsx \\
+    --no-branch
         """
     )
     
@@ -518,6 +530,13 @@ Examples:
         help="Perform a dry run without writing the output file"
     )
     
+    parser.add_argument(
+        "--no-branch",
+        action="store_false",
+        dest="include_branch",
+        help="Exclude branch information from targets (use if Snyk custom-branch feature is not enabled)"
+    )
+    
     args = parser.parse_args()
     
     # Validate tokens
@@ -537,7 +556,8 @@ Examples:
             github_base_url=args.github_base_url,
             snyk_base_url=args.snyk_base_url,
             verbose=args.verbose,
-            dry_run=args.dry_run
+            dry_run=args.dry_run,
+            include_branch=args.include_branch
         )
         
         # Read input file

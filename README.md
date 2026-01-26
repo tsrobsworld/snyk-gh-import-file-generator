@@ -71,7 +71,8 @@ Options:
   - EU-01: `api.eu.snyk.io`
   - AU-01: `api.au.snyk.io`
   
-  The `/v1` path is appended automatically.
+- `--no-branch`: Exclude branch information from targets (use if Snyk custom-branch feature is not enabled)
+  - Note: Branch information is included by default
 - `--verbose`: Enable verbose output
 - `--dry-run`: Preview without writing file
 
@@ -88,8 +89,37 @@ Options:
 - `--verbose`: Enable verbose output
 - `--dry-run`: Preview without running imports
 
+**Snyk API Regions:**
+The `snyk-api-import` tool uses the `SNYK_API` environment variable to determine which API region to use. Set this to match the region you used when generating the import file:
+
+```bash
+# For US-02 region (api.us.snyk.io)
+export SNYK_API=https://api.us.snyk.io/v1
+python run_import.py github-import-targets.json
+
+# For EU-01 region (api.eu.snyk.io)
+export SNYK_API=https://api.eu.snyk.io/v1
+python run_import.py github-import-targets.json
+
+# For AU-01 region (api.au.snyk.io)
+export SNYK_API=https://api.au.snyk.io/v1
+python run_import.py github-import-targets.json
+```
+
+**SSL Certificate Issues:**
+If you encounter SSL certificate errors, set environment variables before running:
+```bash
+# Disable SSL verification (for self-signed certificates)
+NODE_TLS_REJECT_UNAUTHORIZED=0 python run_import.py github-import-targets.json
+
+# Or use custom CA certificate
+NODE_EXTRA_CA_CERTS=/path/to/ca-cert.pem python run_import.py github-import-targets.json
+```
+
 Or use `snyk-api-import` directly:
 ```bash
+# Set SNYK_API for the correct region
+export SNYK_API=https://api.us.snyk.io/v1
 snyk-api-import import --file github-import-targets.json
 ```
 

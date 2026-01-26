@@ -31,41 +31,47 @@ class SnykImportRunner:
         """
         Find snyk-api-import executable.
         Checks for:
-        1. Executable in PATH
-        2. npm global installation
-        3. npx (will use if available)
+        1. npx (preferred - works around ES module issues)
+        2. Executable in PATH (with validation)
         
         Returns:
             Command to run snyk-api-import, or None if not found
         """
-        # Check for executable in PATH
-        if shutil.which("snyk-api-import"):
-            if self.verbose:
-                print("✓ Found snyk-api-import executable in PATH")
-            return "snyk-api-import"
-        
-        # Check for npx (preferred for npm packages)
+        # Prefer npx first (works around ES module compatibility issues)
         if shutil.which("npx"):
             if self.verbose:
                 print("✓ Found npx, will use: npx snyk-api-import")
             return "npx"
         
-        # Check for npm
-        if shutil.which("npm"):
-            # Try to check if snyk-api-import is installed globally
+        # Check for executable in PATH
+        if shutil.which("snyk-api-import"):
+            # Test if it actually works (may have ES module issues)
             try:
                 result = subprocess.run(
-                    ["npm", "list", "-g", "snyk-api-import"],
+                    ["snyk-api-import", "help"],
                     capture_output=True,
                     text=True,
                     timeout=10
                 )
-                if result.returncode == 0:
+                # If it works, use it
+                if result.returncode == 0 or "snyk-api-import" in result.stdout or "snyk-api-import" in result.stderr:
                     if self.verbose:
-                        print("✓ Found snyk-api-import via npm global")
+                        print("✓ Found working snyk-api-import executable in PATH")
                     return "snyk-api-import"
+                else:
+                    # If it fails, prefer npx if available
+                    if self.verbose:
+                        print("⚠ Global snyk-api-import found but may have issues, trying npx...")
             except Exception:
-                pass
+                # If validation fails, try npx
+                if self.verbose:
+                    print("⚠ Global snyk-api-import found but validation failed, trying npx...")
+        
+        # Fallback: check for npm and suggest npx
+        if shutil.which("npm"):
+            if self.verbose:
+                print("⚠ snyk-api-import not found or has issues. Please use: npx snyk-api-import")
+            return None
         
         return None
     
@@ -329,6 +335,10 @@ Examples:
 
   # Verbose output
   python run_import.py github-import-targets.json --verbose
+
+  # For SSL certificate issues, set environment variable before running:
+  # NODE_TLS_REJECT_UNAUTHORIZED=0 python run_import.py github-import-targets.json
+  # Or: NODE_EXTRA_CA_CERTS=/path/to/ca-cert.pem python run_import.py github-import-targets.json
         """
     )
     
