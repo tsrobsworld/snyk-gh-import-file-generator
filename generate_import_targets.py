@@ -198,8 +198,8 @@ class SnykAPI:
     
     def find_github_enterprise_integration(self, org_id: str) -> Optional[str]:
         """
-        Find the GitHub Enterprise integration ID for an organization.
-        Prefers GitHub Enterprise over regular GitHub integration.
+        Find the GitHub integration ID for an organization.
+        Checks in order: github-enterprise, github-cloud-app, then github.
         
         Args:
             org_id: Snyk organization ID
@@ -212,18 +212,24 @@ class SnykAPI:
         if not integrations:
             return None
         
-        # The v1 API returns a dict: {"github-enterprise": "id", "github": "id", ...}
+        # The v1 API returns a dict: {"github-enterprise": "id", "github-cloud-app": "id", ...}
         # Look for GitHub Enterprise integration first
         if "github-enterprise" in integrations:
+            if self.verbose:
+                print(f"  Found github-enterprise integration: {integrations['github-enterprise']}")
             return integrations["github-enterprise"]
         
-        # Fall back to regular GitHub integration if no Enterprise found
-        if "github" in integrations:
-            return integrations["github"]
-        
-        # Also check for github-cloud-app as a fallback
+        # Fall back to GitHub Cloud App if no Enterprise found
         if "github-cloud-app" in integrations:
+            if self.verbose:
+                print(f"  Found github-cloud-app integration: {integrations['github-cloud-app']}")
             return integrations["github-cloud-app"]
+        
+        # Fall back to regular GitHub integration if neither found
+        if "github" in integrations:
+            if self.verbose:
+                print(f"  Found github integration: {integrations['github']}")
+            return integrations["github"]
         
         return None
     
@@ -386,14 +392,15 @@ class ImportTargetGenerator:
                 org_id = snyk_org.get("id")
                 print(f"  Found Snyk organization: {snyk_org.get('name')} (ID: {org_id})")
             
-            # Get GitHub Enterprise integration ID
+            # Get GitHub integration ID (checks github-enterprise, github-cloud-app, then github)
             integration_id = self.snyk.find_github_enterprise_integration(org_id)
             
             if not integration_id:
-                print(f"  Warning: No GitHub Enterprise integration found for org {org_id}. Skipping.")
+                print(f"  Warning: No GitHub integration found for org {org_id}. Skipping.")
                 continue
             
-            print(f"  Found GitHub Enterprise integration: {integration_id}")
+            if self.verbose:
+                print(f"  Using GitHub integration: {integration_id}")
             
             # Generate targets for each repository
             for repo in repos:

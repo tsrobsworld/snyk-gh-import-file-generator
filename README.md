@@ -90,7 +90,7 @@ Options:
 - `--dry-run`: Preview without running imports
 
 **Snyk API Regions:**
-The `snyk-api-import` tool uses the `SNYK_API` environment variable to determine which API region to use. Set this to match the region you used when generating the import file:
+The `snyk-api-import` tool uses the `SNYK_API` environment variable to determine which API region to use. **This is required** for non-default regions (US-02, EU-01, AU-01). Set this to match the region you used when generating the import file:
 
 ```bash
 # For US-02 region (api.us.snyk.io)
@@ -104,21 +104,27 @@ python run_import.py github-import-targets.json
 # For AU-01 region (api.au.snyk.io)
 export SNYK_API=https://api.au.snyk.io/v1
 python run_import.py github-import-targets.json
+
+# Or set it inline with other environment variables
+SNYK_API=https://api.us.snyk.io/v1 python run_import.py github-import-targets.json
 ```
 
 **SSL Certificate Issues:**
 If you encounter SSL certificate errors, set environment variables before running:
 ```bash
 # Disable SSL verification (for self-signed certificates)
-NODE_TLS_REJECT_UNAUTHORIZED=0 python run_import.py github-import-targets.json
+NODE_TLS_REJECT_UNAUTHORIZED=0 SNYK_API=https://api.us.snyk.io/v1 python run_import.py github-import-targets.json
 
 # Or use custom CA certificate
-NODE_EXTRA_CA_CERTS=/path/to/ca-cert.pem python run_import.py github-import-targets.json
+NODE_EXTRA_CA_CERTS=/path/to/ca-cert.pem SNYK_API=https://api.us.snyk.io/v1 python run_import.py github-import-targets.json
 ```
 
 Or use `snyk-api-import` directly:
 ```bash
-# Set SNYK_API for the correct region
+# Set SNYK_API for the correct region (required for US-02, EU-01, AU-01)
+DEBUG=* NODE_TLS_REJECT_UNAUTHORIZED=0 SNYK_API=https://api.us.snyk.io/v1 snyk-api-import import --file github-import-targets.json
+
+# Or set it separately
 export SNYK_API=https://api.us.snyk.io/v1
 snyk-api-import import --file github-import-targets.json
 ```
@@ -136,3 +142,11 @@ snyk-api-import import --file github-import-targets.json
 
 **"No GitHub Enterprise integration found"**
 - Verify the Snyk organization has a GitHub Enterprise integration configured
+
+**"404 NotFoundError" or "Request failed with status code 404"**
+- This usually means the `SNYK_API` environment variable is not set correctly
+- Ensure `SNYK_API` includes the `/v1` path prefix: `https://api.us.snyk.io/v1` (not just `https://api.us.snyk.io`)
+- The region in `SNYK_API` must match the region used when generating the import file
+- Example for US-02: `SNYK_API=https://api.us.snyk.io/v1`
+- Example for EU-01: `SNYK_API=https://api.eu.snyk.io/v1`
+- Example for AU-01: `SNYK_API=https://api.au.snyk.io/v1`
